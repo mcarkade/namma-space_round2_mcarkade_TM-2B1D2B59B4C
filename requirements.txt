@@ -1,0 +1,12 @@
+# Install torch first from the CUDA 12.8 index, then gsplat from source (see setup/ubuntu.sh):
+#   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+numpy>=2.0
+opencv-python>=4.10
+pillow>=10
+imageio>=2.34
+pycolmap==4.2.1
+scipy>=1.13
+torchmetrics[image]>=1.4
+jaxtyping
+ninja
+rich

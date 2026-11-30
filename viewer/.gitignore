@@ -1,0 +1,6 @@
+node_modules
+dist
+# Scenes come from the pipeline and are deployed, not committed. Only the samples are kept.
+public/scenes/*
+!public/scenes/index.json
+!public/scenes/test-house/

@@ -1,0 +1,8 @@
+{
+  "_note": "One floor: the scale comes from camera_height_cm, stated by the capture team, not taped with the filming setup.",
+  "camera_height_cm": 145,
+  "floor_names": {
+    "FF": "First floor"
+  },
+  "lengths": []
+}

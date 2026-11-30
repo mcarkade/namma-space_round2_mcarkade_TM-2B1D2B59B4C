@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f6e74"/></marker>
+</defs>
+<g stroke="#0f6e74" stroke-width="1.6" fill="none">
+<path d="M156,38 H186" marker-end="url(#a)"/>
+<path d="M342,38 H372" marker-end="url(#a)"/>
+<path d="M528,38 H558" marker-end="url(#a)"/>
+<path d="M639,68 V140" marker-end="url(#a)"/>
+<path d="M564,170 H534" marker-end="url(#a)"/>
+<path d="M378,170 H348" marker-end="url(#a)"/>
+<path d="M192,170 H162" marker-end="url(#a)"/>
+</g>
+<g stroke="#c9ced6" fill="#fff">
+<rect x="6" y="8" width="150" height="60" rx="4" fill="#eef3f4" stroke="#0f6e74"/>
+<rect x="192" y="8" width="150" height="60" rx="4"/>
+<rect x="378" y="8" width="150" height="60" rx="4"/>
+<rect x="564" y="8" width="150" height="60" rx="4"/>
+<rect x="564" y="140" width="150" height="60" rx="4"/>
+<rect x="378" y="140" width="150" height="60" rx="4"/>
+<rect x="192" y="140" width="150" height="60" rx="4"/>
+<rect x="6" y="140" width="150" height="60" rx="4" fill="#eef3f4" stroke="#0f6e74"/>
+</g>
+<g font-weight="600" font-size="11.5">
+<text x="16" y="27">Phone photos</text>
+<text x="202" y="27">1  Prepare</text>
+<text x="388" y="27">2  Camera poses</text>
+<text x="574" y="27">3  Align</text>
+<text x="574" y="159">4  Train</text>
+<text x="388" y="159">5  Walkable map</text>
+<text x="202" y="159">6  Export</text>
+<text x="16" y="159">Web viewer</text>
+</g>
+<g fill="#5b6675">
+<text x="16" y="43">one lens, one step apart,</text><text x="16" y="57">per the one-page SOP</text>
+<text x="202" y="43">upright, 1920 px, one camera,</text><text x="202" y="57">blur score per photo</text>
+<text x="388" y="43">COLMAP SIFT, all-pairs match,</text><text x="388" y="57">global mapper, strays removed</text>
+<text x="574" y="43">metres, +Y up, floor at 0,</text><text x="574" y="57">storeys, walls on axes</text>
+<text x="574" y="175">gsplat 3DGS, MCMC,</text><text x="574" y="189">held-out test</text>
+<text x="388" y="175">5 cm grid per storey,</text><text x="388" y="189">grown from the walked path</text>
+<text x="202" y="175">SPZ under 80 MB,</text><text x="202" y="189">nav.bin, manifest.json</text>
+<text x="16" y="175">three.js + Spark, static</text><text x="16" y="189">site, WASD + mouse</text>
+</g>
+<path d="M267,76 V100 H452 V76" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="4 3" fill="none"/>
+<text x="359.5" y="116" font-size="10" fill="#c2410c" text-anchor="middle">On site: --check runs stages 1 and 2 at 960 px and names any photo to retake</text>
+<text x="360" y="226" font-size="10.5" fill="#5b6675" text-anchor="middle">One command, python pipeline/run.py --images FOLDER --id NAME, runs stages 1 to 6. Each stage resumes after an interruption.</text>
+</svg>

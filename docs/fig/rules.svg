@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 222" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430">
+<defs>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f6e74"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+</defs>
+
+<!-- Panel 1: distance -->
+<g transform="translate(5,24)">
+<text x="0" y="-9" font-size="12.5" font-weight="600">Keep 1 m from what you film</text>
+<rect x="0" y="0" width="230" height="160" fill="#fff" stroke="#c9ced6"/>
+<path d="M12,20 H218 V150" stroke="#1b2430" stroke-width="3" fill="none"/>
+<path d="M60,40 L46,20 L74,20 Z" fill="#c2410c" fill-opacity="0.25" stroke="#c2410c"/>
+<circle cx="60" cy="40" r="4.5" fill="#c2410c"/>
+<path d="M110,122 L150,20 L218,20 L218,58 Z" fill="#0f6e74" fill-opacity="0.18" stroke="#0f6e74"/>
+<circle cx="110" cy="122" r="4.5" fill="#0f6e74"/>
+<text x="24" y="62" fill="#c2410c">✗ too close: only wall</text>
+<text x="20" y="146" fill="#0f6e74">✓ step back, look along the wall</text>
+</g>
+
+<!-- Panel 2: doorways -->
+<g transform="translate(245,24)">
+<text x="0" y="-9" font-size="12.5" font-weight="600">Doorways: look through, then back</text>
+<rect x="0" y="0" width="230" height="160" fill="#fff" stroke="#c9ced6"/>
+<path d="M115,0 V58 M115,102 V160" stroke="#1b2430" stroke-width="3"/>
+<text x="12" y="18" fill="#5b6675">Room A</text>
+<text x="170" y="18" fill="#5b6675">Room B</text>
+<path d="M68,80 L150,48 L150,112 Z" fill="#0f6e74" fill-opacity="0.15" stroke="#0f6e74"/>
+<path d="M190,110 L100,48 L100,112 Z" fill="#0f6e74" fill-opacity="0.15" stroke="#0f6e74" stroke-dasharray="3 2"/>
+<path d="M20,140 Q30,82 68,80 L165,80 Q190,80 190,125" stroke="#c2410c" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+<circle cx="68" cy="80" r="8" fill="#c2410c"/><text x="68" y="83.6" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">1</text>
+<circle cx="188" cy="104" r="8" fill="#c2410c"/><text x="188" y="107.6" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">2</text>
+<text x="12" y="152" fill="#5b6675">1 stop, look into B</text>
+<text x="130" y="152" fill="#5b6675">2 look back at A</text>
+</g>
+
+<!-- Panel 3: turning -->
+<g transform="translate(485,24)">
+<text x="0" y="-9" font-size="12.5" font-weight="600">Turn while walking</text>
+<rect x="0" y="0" width="230" height="160" fill="#fff" stroke="#c9ced6"/>
+<path d="M58,40 A20,20 0 1 1 38,60" stroke="#c2410c" stroke-width="1.8" fill="none" marker-end="url(#r)"/>
+<circle cx="58" cy="60" r="4.5" fill="#c2410c"/>
+<text x="14" y="104" fill="#c2410c">✗ turning on the spot</text>
+<path d="M120,148 Q120,48 216,48" stroke="#0f6e74" stroke-width="1.8" fill="none" marker-end="url(#t)"/>
+<text x="128" y="132" fill="#0f6e74">✓ keep stepping,</text>
+<text x="128" y="146" fill="#0f6e74">3 s per quarter turn</text>
+</g>
+
+<text x="360" y="216" font-size="11" fill="#5b6675" text-anchor="middle">Top-down views. Shaded cones are what the camera sees.</text>
+</svg>

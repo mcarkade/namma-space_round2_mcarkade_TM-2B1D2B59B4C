@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0d11" />
+    <title>Namma Space</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d11'/%3E%3Cpath d='M8 23V9l16 14V9' fill='none' stroke='%238ab4ff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D view"></canvas>
+
+    <!-- In-game HUD -->
+    <div id="hud" hidden>
+      <div id="poi-pins" hidden></div>
+      <div id="poi-aim" hidden aria-hidden="true"><span></span><output></output></div>
+      <div id="wayfinding-tools" class="wayfinding-actions" hidden>
+        <button id="open-search" type="button" aria-haspopup="dialog">Navigation <kbd>/</kbd></button>
+        <button id="open-editor" class="edit-only" type="button">Edit places <kbd>T</kbd></button>
+      </div>
+      <section id="route-panel" hidden aria-label="Walking directions">
+        <strong id="route-name"></strong>
+        <div id="route-detail" role="status"></div>
+        <div id="route-cue"></div>
+        <button id="route-clear" type="button" aria-keyshortcuts="X" title="Clear directions (X)">Clear</button>
+      </section>
+      <div id="mini">
+        <canvas id="mini-canvas" width="168" height="168"></canvas>
+        <div id="mini-label"></div>
+      </div>
+      <div id="floor-flash" aria-live="polite"></div>
+      <div id="hint">
+        <span><kbd>WASD</kbd> move</span>
+        <span><kbd>Mouse</kbd> look</span>
+        <span><kbd>Shift</kbd> faster</span>
+        <span><kbd>M</kbd> map</span>
+        <span id="wayfinding-hint"><kbd>/</kbd> search</span>
+        <span id="wayfinding-hint-e"><kbd>E</kbd> place info</span>
+        <span><kbd>Esc</kbd> menu</span>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <pre id="debug" hidden></pre>
+    </div>
+
+    <!-- Touch controls -->
+    <div id="touch" hidden>
+      <div id="touch-left"></div>
+      <div id="touch-right"></div>
+      <div id="stick"><div id="knob"></div></div>
+      <div id="touch-buttons">
+        <button id="touch-map" type="button" aria-label="Open map">Map</button>
+        <button id="touch-menu" type="button" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+
+    <!-- Loading / start -->
+    <section id="loading" class="screen" aria-live="polite">
+      <div class="card">
+        <p class="eyebrow">Namma Space</p>
+        <h1 id="scene-name">Loading…</h1>
+        <div class="bar" role="progressbar" aria-label="Scene loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="bar-fill"></div>
+        </div>
+        <p id="bar-text" class="muted">Starting…</p>
+        <button id="start" class="primary" type="button" disabled>Loading…</button>
+        <div class="controls">
+          <div><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>to move, or arrow keys to walk and turn</span></div>
+          <div><span class="keys"><kbd>Mouse</kbd></span><span>to look around</span></div>
+          <div><span class="keys"><kbd>Shift</kbd></span><span>to walk faster</span></div>
+          <div><span class="keys"><kbd>M</kbd></span><span>for the map</span></div>
+          <div id="wayfinding-start-hint"><span class="keys"><kbd>/</kbd><kbd>E</kbd></span><span>search places, details of the place in view</span></div>
+          <div><span class="keys"><kbd>Esc</kbd></span><span>to pause or resume</span></div>
+        </div>
+        <p class="walk-note muted">The dotted white line on the floor is the filmed path: always walkable, and where the model is clearest.</p>
+        <p class="touch-note">Touch: left thumb moves, right thumb looks.</p>
+        <nav id="scene-list" class="scene-list" aria-label="Places" hidden></nav>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="pause" class="screen" hidden>
+      <div class="card">
+        <h2>Menu</h2>
+        <button id="resume" class="primary" type="button">Resume</button>
+        <div id="pause-wayfinding" class="wayfinding-actions" hidden>
+          <button id="pause-search" type="button" aria-haspopup="dialog">Navigation <kbd>/</kbd></button>
+          <button id="pause-editor" class="edit-only" type="button">Edit places</button>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <span id="quality-label">Graphics</span>
+            <div id="quality-pick" class="segmented" role="radiogroup" aria-labelledby="quality-label">
+              <button type="button" role="radio" data-q="auto">Auto</button>
+              <button type="button" role="radio" data-q="low">Low</button>
+              <button type="button" role="radio" data-q="medium">Medium</button>
+              <button type="button" role="radio" data-q="high">High</button>
+            </div>
+          </div>
+          <label class="setting toggle" for="opt-labels">Place names <input id="opt-labels" type="checkbox" role="switch" checked /></label>
+          <label class="setting toggle" for="opt-mini">Corner map <input id="opt-mini" type="checkbox" role="switch" checked /></label>
+          <label class="setting toggle" for="opt-walkway">Walking path <input id="opt-walkway" type="checkbox" role="switch" checked /></label>
+          <label class="setting toggle" for="opt-hint">Controls bar <input id="opt-hint" type="checkbox" role="switch" checked /></label>
+          <div class="setting field">
+            <label for="sens">Mouse sensitivity <output id="sens-out">1.0×</output></label>
+            <input id="sens" type="range" min="0.3" max="2.5" step="0.1" value="1" />
+          </div>
+        </div>
+        <nav id="pause-scene-list" class="scene-list" aria-label="Places" hidden></nav>
+      </div>
+    </section>
+
+    <!-- Large map -->
+    <section id="map" class="screen" hidden>
+      <div class="map-wrap">
+        <header class="map-top">
+          <div id="map-tabs" class="segmented" role="tablist" aria-label="Floor" hidden></div>
+          <button id="map-close" type="button" aria-label="Close map">Close <kbd>M</kbd></button>
+        </header>
+        <canvas id="map-canvas" aria-describedby="map-help"></canvas>
+        <footer class="map-footer">
+          <ul class="legend" aria-label="Pin colours">
+            <li style="--dot: #e6e8ec">Rooms</li>
+            <li style="--dot: #6cb6ff">Facilities</li>
+            <li style="--dot: #6fdc9f">Items</li>
+            <li style="--dot: #f2c46d">Shared spaces</li>
+          </ul>
+          <p id="map-help">Click or tap the floor to set a waypoint. Close the map to follow the blue line. Select pins for details. Scroll to zoom and drag to pan.</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Fatal error -->
+    <section id="error" class="screen" hidden role="alert">
+      <div class="card">
+        <h2 id="error-title">Something went wrong</h2>
+        <p id="error-text"></p>
+        <button id="error-reload" class="primary" type="button">Reload</button>
+      </div>
+    </section>
+
+    <dialog id="place-dialog" aria-labelledby="place-title">
+      <header>
+        <h2 id="place-title"></h2>
+        <button id="place-close" type="button">Close</button>
+      </header>
+      <section id="place-search" hidden>
+        <label for="place-query">Room, item, category or floor</label>
+        <input id="place-query" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="place-results" />
+        <div id="place-results" role="listbox" aria-label="Matching places"></div>
+        <p id="place-empty" class="muted" hidden>No matching places</p>
+        <div class="wayfinding-actions">
+          <button id="search-route" type="button">Directions</button>
+          <button id="search-jump" type="button">Go there</button>
+        </div>
+      </section>
+      <section id="place-info" hidden>
+        <p id="place-meta" class="muted"></p>
+        <div class="wayfinding-actions">
+          <button id="poi-route" type="button">Directions</button>
+          <button id="poi-jump" type="button">Go there</button>
+          <button id="poi-link" type="button">Copy link</button>
+        </div>
+      </section>
+      <section id="place-edit" hidden>
+        <div class="wayfinding-actions">
+          <button id="poi-new" type="button">Add POI here</button>
+          <button id="poi-import" type="button">Import</button>
+          <button id="poi-export" type="button">Export</button>
+          <input id="poi-file" type="file" accept=".json,application/json" hidden />
+        </div>
+        <label for="poi-select">Existing places and unplaced names</label>
+        <select id="poi-select"></select>
+        <form id="poi-form" hidden>
+          <label for="poi-name">Name</label>
+          <input id="poi-name" required />
+          <label for="poi-category">Category</label>
+          <select id="poi-category">
+            <option value="room">Room</option>
+            <option value="zone">Zone</option>
+            <option value="item">Item</option>
+            <option value="facility">Facility</option>
+          </select>
+          <label for="poi-aliases">Aliases, separated by commas</label>
+          <input id="poi-aliases" />
+          <p id="poi-location" class="muted"></p>
+          <div class="wayfinding-actions">
+            <button id="poi-move" type="button">Move to my feet</button>
+            <button id="poi-aim-move" type="button">Place at crosshair</button>
+          </div>
+          <div class="wayfinding-actions">
+            <button type="submit">Save</button>
+            <button id="poi-delete" type="button">Delete</button>
+          </div>
+        </form>
+        <details id="poi-paste">
+          <summary>Paste names</summary>
+          <label for="poi-names">One room or item name per line</label>
+          <textarea id="poi-names" rows="4"></textarea>
+          <button id="poi-add-names" type="button">Add unplaced names</button>
+        </details>
+      </section>
+      <p id="place-status" role="status" hidden></p>
+    </dialog>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

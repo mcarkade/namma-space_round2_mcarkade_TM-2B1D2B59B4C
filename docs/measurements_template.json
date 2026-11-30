@@ -1,0 +1,94 @@
+{
+  "_how": "All lengths in cm, as written on the floor-plan sheets. Labels (L1, L2, ...) match the sheets. Leave nothing estimated: a length that was not taped is left out. floor_names gives the name shown in the viewer for each floor code used in the video names (GF, FF, SF, TF, 4F, ..., B1, ...). camera_height_cm is floor to lens, held as when filming; a single floor needs it. Each stairs entry is named by the two floors it joins; riser_cm x steps is the floor-to-floor height that sets the scale.",
+  "camera_height_cm": null,
+  "stairs": [
+    {
+      "between": "GF-FF",
+      "riser_cm": [
+        null,
+        null,
+        null
+      ],
+      "steps": null,
+      "tread_cm": null
+    }
+  ],
+  "lengths": [
+    {
+      "id": "L1",
+      "floor": "GF",
+      "what": "corridor width, near the stairs",
+      "cm": null
+    },
+    {
+      "id": "L2",
+      "floor": "GF",
+      "what": "corridor width, second point",
+      "cm": null
+    },
+    {
+      "id": "L3",
+      "floor": "GF",
+      "what": "corridor length between two door frames (name them)",
+      "cm": null
+    },
+    {
+      "id": "L4",
+      "floor": "GF",
+      "what": "common room length, wall to wall",
+      "cm": null
+    },
+    {
+      "id": "L5",
+      "floor": "GF",
+      "what": "common room width, wall to wall",
+      "cm": null
+    },
+    {
+      "id": "L6",
+      "floor": "GF",
+      "what": "door width, frame edge to frame edge (which door)",
+      "cm": null
+    },
+    {
+      "id": "L7",
+      "floor": "FF",
+      "what": "corridor width, near the stairs",
+      "cm": null
+    },
+    {
+      "id": "L8",
+      "floor": "FF",
+      "what": "corridor width, second point",
+      "cm": null
+    },
+    {
+      "id": "L9",
+      "floor": "FF",
+      "what": "corridor length between two door frames (name them)",
+      "cm": null
+    },
+    {
+      "id": "L10",
+      "floor": "FF",
+      "what": "common room length, wall to wall",
+      "cm": null
+    },
+    {
+      "id": "L11",
+      "floor": "FF",
+      "what": "common room width, wall to wall",
+      "cm": null
+    },
+    {
+      "id": "L12",
+      "floor": "FF",
+      "what": "door width, frame edge to frame edge (which door)",
+      "cm": null
+    }
+  ],
+  "floor_names": {
+    "GF": null,
+    "FF": null
+  }
+}
